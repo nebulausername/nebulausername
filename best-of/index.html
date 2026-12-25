@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Nebula Best-of</title>
+<meta name="claude:search" content="A portfolio page that ranks eleven software projects like a record chart. Each project is a vinyl record with an illustrated sleeve; putting one on recolours the page, spins the disc and plays a generated disco beat over a lit dance floor. Visitors search and filter the chart, try three working shop mechanics (group pre-order, loyalty coins, hand-sign check) and compose an enquiry. German and English. Also: showcase, best of, record player, jukebox.">
+<meta name="description" content="Elf Projekte von Darius Hofman als Plattencharts: auflegen, anhören, ausprobieren, anfragen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#charts"><span lang="de">Direkt zu den Charts</span><span lang="en">Skip to the chart</span></a>
+
+<header class="wide">
+  <a class="mark" href="#top">Nebula Best-of</a>
+  <nav aria-label="Seite">
+    <a href="#charts">Charts</a>
+    <a href="#mechanics"><span lang="de">Mechaniken</span><span lang="en">Mechanics</span></a>
+    <a href="#enquiry"><span lang="de">Anfrage</span><span lang="en">Enquiry</span> <b id="count" hidden></b></a>
+  </nav>
+  <button id="lang" class="ghost" type="button"></button>
+</header>
+
+<main id="top">
+  <section id="stage" aria-label="Plattenspieler">
+    <canvas id="floor" aria-hidden="true"></canvas>
+    <div class="wide">
+      <div id="words">
+        <h1><span lang="de">Elf Projekte aus den Repos von Nebula, als Platten zum Auflegen.</span><span lang="en">Eleven projects from the Nebula repos, as records to put on.</span></h1>
+        <div aria-live="polite"><p id="rank"></p><h2 id="name"></h2><p id="line"></p></div>
+        <div class="row">
+          <button id="play" class="solid" type="button"></button>
+          <a id="open" class="line" target="_blank" rel="noopener"></a>
+          <button id="want" class="line" type="button"></button>
+        </div>
+      </div>
+      <div id="deck">
+        <i id="shade"></i>
+        <button id="disc" type="button"><span id="spin"><span id="label"></span></span><span id="sheen"></span></button>
+        <div id="sleeve"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crate" class="dark">
+    <div class="wide">
+      <button id="prev" class="ghost" type="button" aria-label="Vorherige Platte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+      <div id="thumbs"></div>
+      <button id="next" class="ghost" type="button" aria-label="Nächste Platte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <section id="detail" class="dark">
+    <div class="wide">
+      <figure><img id="shot" width="720" height="450" alt=""></figure>
+      <div>
+        <div role="tablist" aria-label="Plattenseite">
+          <button id="tabA" role="tab" aria-controls="side" type="button"><span lang="de">A-Seite: was es kann</span><span lang="en">Side A: what it does</span></button>
+          <button id="tabB" role="tab" aria-controls="side" type="button"><span lang="de">B-Seite: wie es gebaut ist</span><span lang="en">Side B: how it is built</span></button>
+        </div>
+        <div id="side" role="tabpanel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="charts">
+    <div class="wide">
+      <h2><span lang="de">Die Charts</span><span lang="en">The chart</span></h2>
+      <p class="lead"><span lang="de">Sortiert nach technischer Tiefe, Live-Status und danach, ob du es sofort ausprobieren kannst.</span><span lang="en">Ranked by technical depth, live status and whether you can try it right away.</span></p>
+      <div class="tools">
+        <label for="q"><span lang="de">Suchen</span><span lang="en">Search</span></label>
+        <input id="q" type="search" autocomplete="off">
+        <div id="kinds" role="group" aria-label="Filter"></div>
+      </div>
+      <p id="hits" role="status"></p>
+      <ol id="list"></ol>
+    </div>
+  </section>
+
+  <section id="mechanics" class="dark">
+    <div class="wide">
+      <h2><span lang="de">Drei Mechaniken zum Anfassen</span><span lang="en">Three mechanics to play with</span></h2>
+      <p class="lead"><span lang="de">Die Regeln stammen aus zwei Shop-Repos von Nebula. Hier laufen sie als Demo mit Beispieldaten, es wird nichts bestellt und nichts gesendet.</span><span lang="en">The rules come from two Nebula shop repos. Here they run as a demo with sample data; nothing is ordered and nothing is sent.</span></p>
+      <div id="mech">
+        <article id="drop"></article>
+        <article id="sign"></article>
+        <article id="coins">
+          <div>
+            <h3><span lang="de">Coins und Stufen</span><span lang="en">Coins and tiers</span></h3>
+            <p><span lang="de">5 Coins pro Euro, 100 für jede Einladung, die zu einer bezahlten Bestellung führt, 25 pro Drop.</span><span lang="en">5 coins per euro, 100 for every invite that leads to a paid order, 25 per drop.</span></p>
+            <div id="sliders"></div>
+          </div>
+          <div id="tiers" aria-live="polite"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquiry">
+    <div class="wide">
+      <h2><span lang="de">So etwas brauche ich auch</span><span lang="en">I need something like this</span></h2>
+      <p class="lead"><span lang="de">Such dir Vorbilder aus und beschreib dein Vorhaben. Der Text schreibt sich mit, du schickst ihn selbst ab. Dein Entwurf bleibt in diesem Browser.</span><span lang="en">Pick your references and describe your project. The message writes itself as you go, and you send it yourself. Your draft stays in this browser.</span></p>
+      <div class="cols">
+        <form id="form">
+          <fieldset><legend><span lang="de">Vorbilder</span><span lang="en">References</span></legend><div id="picks"></div></fieldset>
+          <label for="what"><span lang="de">Worum geht es?</span><span lang="en">What is it about?</span></label>
+          <textarea id="what" rows="4"></textarea>
+          <div class="two">
+            <div><label for="who"><span lang="de">Dein Name</span><span lang="en">Your name</span></label><input id="who" autocomplete="name"></div>
+            <div><label for="when"><span lang="de">Zeitrahmen</span><span lang="en">Time frame</span></label><select id="when"></select></div>
+          </div>
+        </form>
+        <div id="letter">
+          <pre id="mail"></pre>
+          <div class="row">
+            <button id="copy" class="solid" type="button"></button>
+            <a id="send" class="line"><span lang="de">Im Mailprogramm öffnen</span><span lang="en">Open in mail app</span></a>
+          </div>
+          <p><span lang="de">An</span><span lang="en">To</span> kontakt@kaufmeinewebsite.de</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dark">
+  <div class="wide">
+    <p class="mark">Darius Hofman</p>
+    <p><span lang="de">Full-Stack-Entwickler aus Deutschland. Offen für Kundenprojekte und Festanstellung.</span><span lang="en">Full-stack developer from Germany. Open for client projects and full-time roles.</span></p>
+    <p><a href="https://kaufmeinewebsite.de" target="_blank" rel="noopener">kaufmeinewebsite.de</a> <a href="https://github.com/nebulausername" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="covers.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
